@@ -4,13 +4,15 @@ Models that **Nazar Transcriber** downloads on request, besides Whisper and the 
 Hugging Face. Each pack is a release of this repository: the files are attached to the release (they are larger
 than a repository file may be), and the Transcriber checks every one against its size and sha256 before using it.
 
-In the Transcriber: **Models…**, or the offer on the first transcription that needs a pack.
+In the Transcriber: **Models…**, or the offer on the first transcription that needs a pack. The translation
+matching model downloads by itself the first time a translation is pasted.
 
 ## Packs
 
 | Release | What it is | Size | Licence |
 | --- | --- | --- | --- |
 | `words-ru-2026.11.10` | **Russian words pack**: GigaAM v3 RNN-T (ONNX int8) and Silero VAD. After Whisper, it hears the recording again and the words only it hears (repeats, short replies Whisper leaves out) are added, marked, and timed with the rest. | 228 MB | MIT |
+| `meaning-minilm-2026.12.16` | **Translation matching**: paraphrase-multilingual-MiniLM-L12-v2 (ONNX, 8-bit). When a translation is pasted as free text, it finds which translated sentence says what each spoken sentence says, so a cut part, an extra sentence or a missing one does not shift the subtitles after it. | 128 MB | Apache 2.0 |
 
 The folder of each pack here holds its licence text and checksums; the release holds the files.
 
@@ -25,3 +27,14 @@ The folder of each pack here holds its licence text and checksums; the release h
   (`src/silero_vad/data/silero_vad.onnx` at tag `v6.2`, unchanged).
 
 Both licence texts are in `words-ru/LICENSE.txt`, which is also one of the pack's files.
+
+## Where the translation matching model comes from
+
+- **paraphrase-multilingual-MiniLM-L12-v2** by sentence-transformers (Nils Reimers, Iryna Gurevych, UKP Lab),
+  Apache 2.0: <https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2> (revision
+  `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`). `model_quint8_avx2.onnx` (its `onnx/` folder) and `tokenizer.json`
+  are that revision's files, unchanged; their sha256 are in `meaning/SHA256SUMS.txt`.
+- The Transcriber runs it with ONNX Runtime on the processor, on the Mac and on Windows.
+
+The licence text and the notice are in `meaning/LICENSE.txt` and `meaning/NOTICE.txt`, which are also files of the
+release.

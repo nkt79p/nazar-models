@@ -1,0 +1,13 @@
+Translation matching model for Nazar Subtitles
+
+paraphrase-multilingual-MiniLM-L12-v2 by sentence-transformers (Nils Reimers, Iryna Gurevych, UKP Lab, TU Darmstadt)
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+Licensed under the Apache License, Version 2.0 (LICENSE.txt).
+
+model_quint8_avx2.onnx and tokenizer.json are that repository's files onnx/model_quint8_avx2.onnx and
+tokenizer.json at that revision, unchanged. Nazar Subtitles runs the model with ONNX Runtime to match a pasted
+translation to the spoken phrases by meaning.
+
+Reference: Reimers, N. and Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.
+EMNLP 2019. https://arxiv.org/abs/1908.10084
