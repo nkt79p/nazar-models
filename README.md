@@ -13,6 +13,7 @@ matching model downloads by itself the first time a translation is pasted.
 | --- | --- | --- | --- |
 | `words-ru-2026.11.10` | **Russian words pack**: GigaAM v3 RNN-T (ONNX int8) and Silero VAD. After Whisper, it hears the recording again and the words only it hears (repeats, short replies Whisper leaves out) are added, marked, and timed with the rest. | 228 MB | MIT |
 | `meaning-minilm-2026.12.16` | **Translation matching**: paraphrase-multilingual-MiniLM-L12-v2 (ONNX, 8-bit). When a translation is pasted as free text, it finds which translated sentence says what each spoken sentence says, so a cut part, an extra sentence or a missing one does not shift the subtitles after it. | 128 MB | Apache 2.0 |
+| `timing-parakeet-2026.12.09` | **Word timing in 25 languages**: Parakeet TDT 0.6B v3 (ggml, 8-bit). After Whisper writes the words, it measures when each one is spoken, for languages that have no timing pack installed (bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro sk sl es sv ru uk). | 669 MB | CC BY 4.0 (NVIDIA) |
 
 The folder of each pack here holds its licence text and checksums; the release holds the files.
 
@@ -38,3 +39,17 @@ Both licence texts are in `words-ru/LICENSE.txt`, which is also one of the pack'
 
 The licence text and the notice are in `meaning/LICENSE.txt` and `meaning/NOTICE.txt`, which are also files of the
 release.
+
+## Where the word timing model comes from
+
+- **Parakeet TDT 0.6B v3** by NVIDIA (<https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3>), licensed under
+  CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>).
+- Modified: converted to ggml and quantized to q8_0 by ggml-org (<https://huggingface.co/ggml-org/parakeet-GGUF>,
+  revision `35156454d1a3`). The file here is that conversion, unchanged by us; its sha256 is in
+  `timing-parakeet/SHA256SUMS`.
+- Provided as is, without warranties of any kind, as stated in section 5 of the licence. NVIDIA does not endorse
+  Nazar Subtitles. No terms of Nazar apply to this file: it may be used under CC BY 4.0 on its own.
+- An NVIDIA graphics card is not needed: the Transcriber runs it with whisper.cpp's `parakeet-cli` on the Mac
+  (Metal); Windows is being tested.
+
+The notice is in `timing-parakeet/NOTICE.txt`, which is also one of the release's files.

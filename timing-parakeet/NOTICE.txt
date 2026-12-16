@@ -1,0 +1,16 @@
+ggml-parakeet-tdt-0.6b-v3-q8_0.bin
+
+Parakeet TDT 0.6B v3 by NVIDIA (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3),
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Modified: converted to ggml and quantized to q8_0 by ggml-org
+(https://huggingface.co/ggml-org/parakeet-GGUF, revision 35156454d1a3).
+This file is that conversion, unchanged by us.
+SHA256 4d64e9e96c2792186d072fde0034df0ad670cf680a2f53069052ead827fd600e, 668757119 bytes.
+
+Provided as is, without warranties of any kind, as stated in section 5 of the licence
+(Disclaimer of Warranties and Limitation of Liability).
+NVIDIA does not endorse Nazar Transcriber or this copy.
+
+Nazar Transcriber uses it only to measure when each word is spoken. No terms of Nazar
+apply to this file: you may use it under CC BY 4.0 on its own.
